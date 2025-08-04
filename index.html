@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday, Love!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background-color: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    .hidden { display: none; }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .box-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 60px);
+      gap: 10px;
+      justify-content: center;
+      margin: 20px;
+    }
+    .box {
+      width: 60px;
+      height: 60px;
+      background-color: pink;
+      border: 2px solid #ff69b4;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    textarea {
+      width: 300px;
+      height: 100px;
+      margin: 10px;
+    }
+    canvas {
+      border: 2px dashed #ff69b4;
+      margin-top: 10px;
+    }
+    .typing, .message-text {
+      font-size: 20px;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+    .typing-effect {
+      white-space: pre-wrap;
+      overflow: hidden;
+      border-right: 3px solid pink;
+      animation: typing 6s steps(80, end) forwards;
+      max-width: 600px;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+  </style>
+</head>
+<body>
+  <div id="step1">
+    <h2>Is this my handsome boyfriend?</h2>
+    <button onclick="goToStep('step2')">Yes</button>
+    <button onclick="alert('Then you must be lying 😘')">No</button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <h2>Would you like to open my little gift?</h2>
+    <button onclick="goToStep('flowers')">Yes, baby</button>
+    <button onclick="alert('Awww 😢 maybe later then!')">No</button>
+  </div>
+
+  <div id="flowers" class="hidden">
+    <h2 class=>Happy Birthday,love!</h2>
+    <button onclick="goToStep('game')">Next 🎁</button>
+  </div>
+
+  <div id="game" class="hidden">
+    <h2>Find the right box!</h2>
+    <div class="box-grid" id="boxes"></div>
+    <p id="box-msg"></p>
+  </div>
+
+  <div id="guess" class="hidden">
+    <h2>Guess the magic word 🤭</h2>
+    <input type="text" id="guessInput" placeholder="Type here...">
+    <button onclick="checkGuess()">Submit</button>
+    <p id="guess-msg"></p>
+  </div>
+
+  <div id="type" class="hidden">
+    <h2>Type the magic words:
+      <br>hint: I love you, love</h2>
+    <textarea id="typeInput"></textarea>
+    <br><button onclick="checkType()">Submit</button>
+    <p id="type-msg"></p>
+  </div>
+
+  <div id="draw" class="hidden">
+    <h2>Draw me something 😚</h2>
+    <canvas id="canvas" width="300" height="200"></canvas>
+    <br><button onclick="goToStep('mainMessage')">Done drawing ✨</button>
+  </div>
+
+  <div id="mainMessage" class="hidden">
+    <h2 class="typing-effect" style="animation: typing 5s steps(100, end) forwards;">
+HAPPY BIRTHDAY, MY LOVE!! 🎉
+
+Today’s your special day, and I just want to remind you how grateful I am to have you in my life. Out of everyone in the world, I somehow ended up with the most amazing person to call mine — and that’s something I’ll never take for granted.
+
+Thank you for always being there for me — for your patience, our late-night chika, and even your corny jokes that somehow never fail to make me laugh. You have no idea how much light, comfort, and peace you bring into my life just by being you.
+
+I’ll always be here for you — through your highs, your lows, and everything in between. I’m so excited for all the adventures that still lie ahead of us, and I promise to keep cheering you on in everything you do.
+
+Happy birthday, babe. I love you more than words can ever say. 💖
+    </h2>
+    <button onclick="goToStep('final')">Final page ❤️</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <h2 class="typing-effect">I LOVE YOU SO MUCH</h2>
+    <p> Just by talking to you fixed 99% of my problems.<br>The other 1%? Fixed by your kisses. 💋</p>
+    <h3>HAPPY BIRTHDAY, LOVEY !! 🎉</h3>
+  </div>
+
+  <script>
+    let correctBox = Math.floor(Math.random() * 10);
+
+    function goToStep(id) {
+      document.querySelectorAll('div').forEach(d => d.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'game') generateBoxes();
+    }
+
+    function generateBoxes() {
+      const boxArea = document.getElementById('boxes');
+      boxArea.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const box = document.createElement('div');
+        box.className = 'box';
+        box.onclick = () => {
+          if (i === correctBox) {
+            document.getElementById('box-msg').innerText = 'You found it! 💝';
+            setTimeout(() => goToStep('guess'), 1000);
+          } else {
+            document.getElementById('box-msg').innerText = 'Nope! Try another one!';
+          }
+        };
+        boxArea.appendChild(box);
+      }
+    }
+
+    function checkGuess() {
+      const val = document.getElementById('guessInput').value.toLowerCase();
+      if (val === 'baby') {
+        document.getElementById('guess-msg').innerText = 'Correct 😍';
+        setTimeout(() => goToStep('type'), 1000);
+      } else {
+        document.getElementById('guess-msg').innerText = 'Try again 🙈';
+      }
+    }
+
+    function checkType() {
+      const val = document.getElementById('typeInput').value.trim().toLowerCase();
+      if (val === 'i love you, love') {
+        document.getElementById('type-msg').innerText = 'Yay 🥰';
+        setTimeout(() => goToStep('draw'), 1000);
+      } else {
+        document.getElementById('type-msg').innerText = 'Hmm, something\'s missing 😅';
+      }
+    }
+
+    const canvas = document.getElementById('canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      canvas.onmousedown = () => drawing = true;
+      canvas.onmouseup = () => drawing = false;
+      canvas.onmousemove = e => {
+        if (drawing) {
+          const rect = canvas.getBoundingClientRect();
+          ctx.fillStyle = '#ff1493';
+          ctx.fillRect(e.clientX - rect.left, e.clientY - rect.top, 4, 4);
+        }
+      };
+    }
+  </script>
+</body>
+</html>
